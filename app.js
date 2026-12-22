@@ -38,7 +38,7 @@ function draw(){$('#m').innerHTML=V[view]();$('#n').innerHTML=Object.keys(I).map
 const go=v=>{view=v;draw();scrollTo(0,0)};
 function saveCats(){const c=$('#cats').value.split('\n').map(l=>{const i=l.lastIndexOf(',');return[l.slice(0,i).trim(),parseFloat(l.slice(i+1))||0]}).filter(x=>x[0]);S.cat=c;save();draw()}
 const opts=(list,v)=>list.map(([k,n])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(n)}</option>`).join('');
-const sheet=h=>{$('#d').innerHTML=h;$('#d').open||$('#d').showModal()};
+let sheet=h=>{$('#d').innerHTML=h;$('#d').open||$('#d').showModal()};
 function form(m={}){const t=m.t||'gasto',as=S.acc.map(a=>[a.id,a.n]);
 sheet(`<form method="dialog" id="f"><label>Tipo<select name="t" onchange="kind()">${opts([['gasto','Gasto'],['ingreso','Ingreso'],['transf','Transferencia'],['abono','Abono de deuda']],t)}</select></label>
 <label>Monto<input class="big" name="amt" inputmode="decimal" required value="${m.amt??''}"></label>
