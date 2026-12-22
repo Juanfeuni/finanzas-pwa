@@ -1,4 +1,4 @@
-const C='libreta-v15',F=['./','index.html','manifest.json','icon4-192.png','icon4-512.png'];
+const C='libreta-v16',F=['./','index.html','manifest.json','icon4-192.png','icon4-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(F.map(f=>c.add(new Request(f,{cache:'reload'}))))).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=C&&n!='share').map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);

@@ -131,6 +131,12 @@ dialog{max-height:92dvh}::placeholder{color:#85877F;font-style:italic;opacity:1}
 </style><style>
 .flt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.flt select{margin:0}.flt select.on{border:2px solid #0B2A4A;font-weight:700}
 
+</style><style>
+dialog .act{gap:14px;margin:18px 0}dialog .wide{margin:14px 0;min-height:54px}
+.tl{position:relative;display:flex;gap:3px;height:14px;margin:30px 0 8px}.tl i{border-radius:7px}.tl i:nth-of-type(1){background:#0072B2}.tl i:nth-of-type(2){background:#E69F00}
+.tl b{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px}.tl b::after{content:"";display:block;width:3px;height:26px;margin:0 auto;background:#0E0F0C}
+.ends{display:flex;justify-content:space-between;gap:8px;font-size:13px}.ends span:last-child{text-align:right}
+
 </style></head><body>
 <header><h1 id="h">Libreta</h1><div><button onclick="go('renta')">Renta</button> <button onclick="go('ajustes')">Ajustes</button></div></header>
 <main id="m"></main><button id="fab" class="cta" aria-label="Registrar" onclick="window.form()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -196,7 +202,7 @@ S.mov=S.mov.filter(y=>y.id!=x.id).concat(x);save();setTimeout(draw)};kind()}
 const kind=()=>document.querySelectorAll('[data-k]').forEach(e=>e.hidden=e.dataset.k!=$('[name=t]').value);
 function del(id){if(confirm('¿Borrar este movimiento?')){S.mov=S.mov.filter(m=>m.id!=id);save();$('#d').close();draw()}}
 function editAcc(id){const a=S.acc.find(x=>x.id==id)||A(uid(),'');
-sheet(`<form method="dialog" id="f"><label>Nombre<input name="n" required value="${esc(a.n)}"></label><label>Tipo<select name="type">${opts(['banco','efectivo','inversion','credito'].map(x=>[x,x]),a.type)}</select></label><label>Moneda<select name="cur">${opts([['COP','COP'],['USD','USD']],a.cur)}</select></label><label>Saldo inicial (deuda de tarjeta con signo -)<input name="ini" value="${a.ini}"></label><label>Día de corte (tarjeta)<input name="cut" inputmode="numeric" value="${esc(a.cut)}"></label><label>Día de pago (tarjeta)<input name="pay" inputmode="numeric" value="${esc(a.pay)}"></label><div class="act"><button type="button" onclick="$('#d').close()">Cancelar</button><button class="cta">Guardar</button></div></form>`);
+sheet(`<form method="dialog" id="f"><label>Nombre<input name="n" required value="${esc(a.n)}"></label><label>Tipo<select name="type">${opts(['banco','efectivo','inversion','credito'].map(x=>[x,x]),a.type)}</select></label><label>Moneda<select name="cur">${opts([['COP','COP'],['USD','USD']],a.cur)}</select></label><label>Saldo inicial (deuda de tarjeta con signo -)<input name="ini" value="${a.ini}"></label><label>Día de corte: solo el número, ej. 15<input name="cut" inputmode="numeric" value="${esc(a.cut)}"></label><label>Día límite de pago: solo el número, ej. 5<input name="pay" inputmode="numeric" value="${esc(a.pay)}"></label><div class="act"><button type="button" onclick="$('#d').close()">Cancelar</button><button class="cta">Guardar</button></div></form>`);
 $('#f').onsubmit=e=>{const f=Object.fromEntries(new FormData(e.target));Object.assign(a,f,{ini:(f.ini.trim()[0]=='-'?-1:1)*num(f.ini)});if(!id)S.acc.push(a);save();setTimeout(draw)}}
 async function copy(i){const t=text(debts()[i]);try{await navigator.clipboard.writeText(t);alert('Copiado:\n'+t)}catch{prompt('Copia el texto',t)}}
 function down(n,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s]));a.download=n;a.click()}
@@ -448,8 +454,23 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v15';
+const VER='v16';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
+
+</script><script>
+const at=(y,m,d)=>onDay(y,m,d),days=(a,b)=>Math.round((b-a)/864e5);
+const cutFor=(a,p)=>{const c=at(p.getFullYear(),p.getMonth(),+a.cut);return c>=p?c:at(p.getFullYear(),p.getMonth()+1,+a.cut)};
+const payFor=(a,c)=>{const d=at(c.getFullYear(),c.getMonth(),+a.pay);return d>c?d:at(c.getFullYear(),c.getMonth()+1,+a.pay)};
+const day16=d=>short(iso(d)),left=n=>n<0?`venció hace ${-n} días`:n==1?'queda 1 día':`quedan ${n} días`;
+function cardPanel(a){if(!+a.cut||!+a.pay)return '<p>Toca <b>Editar cuenta</b> y escribe el día de corte y el día de pago (solo el número). Se repiten cada mes.</p>';
+const now=new Date(today()+'T12:00'),next=cutFor(a,now),pay=payFor(a,next),prev=at(next.getFullYear(),next.getMonth()-1,+a.cut),all=days(prev,pay),pos=days(prev,now)/all*100,due=cardDue(a);
+const buys=S.mov.filter(m=>m.acc==a.id&&m.t=='gasto').sort((x,y)=>y.d.localeCompare(x.d)).slice(0,5);
+return `${due.v?`<div class="line"><div class="g"><b>Por pagar ${money(due.v)}</b><small>Antes del ${short(due.due)} · ${left(days(now,new Date(due.due+'T12:00')))}</small></div></div>`:''}
+<h2>Este ciclo</h2><div class="tl"><b style="left:${Math.max(6,pos)}%">Hoy</b><i style="flex:${days(prev,next)}"></i><i style="flex:${days(next,pay)}"></i></div>
+<div class="ends"><span>Desde ${day16(prev)}</span><span>Corte ${day16(next)}</span><span>Pago ${day16(pay)}</span></div>
+<p>Si compras hoy, tienes <b>${days(now,pay)} días</b> para pagar.</p>
+${buys.length?'<h2>Tus últimas compras</h2>'+buys.map(m=>{const p=new Date(m.d+'T12:00'),d=payFor(a,cutFor(a,p)),used=Math.max(0,Math.min(100,days(p,now)/days(p,d)*100));return `<div class="line"><div class="g"><b>${esc(m.note||m.cat)} · ${money(m.amt)}</b><small>Compra ${short(m.d)} · ${m.cuotas>1?m.cuotas+' cuotas, la primera vence':'vence'} el ${day16(d)}${m.cuotas>1?'':days(now,d)<0?'':' · '+left(days(now,d))}</small><div class="bar"><i style="width:${used}%"></i></div></div></div>`}).join(''):''}`}
+const detail16=editAcc;editAcc=id=>{detail16(id);if(!id)return;const a=acc(id);if(a.type=='credito')D.querySelector('.hero').insertAdjacentHTML('afterend',cardPanel(a))};
 
 </script></body></html>
