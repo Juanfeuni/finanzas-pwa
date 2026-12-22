@@ -1,4 +1,4 @@
-const C='libreta-v2',F=['./','index.html','app.js','ui.js','theme.css','manifest.json','icon-192.png','icon-512.png'];
+const C='libreta-v3',F=['./','index.html','app.js','ui.js','theme.css','ux.js','ux.css','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=C&&n!='share').map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);

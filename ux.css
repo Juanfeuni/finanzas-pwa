@@ -1,0 +1,14 @@
+:root{--e:cubic-bezier(.22,1,.36,1)}
+button,.line,.card{-webkit-tap-highlight-color:transparent;transition:transform .2s var(--e),background .25s,opacity .2s}
+.line:active,.card:active,label:has([type=file]):active{transform:scale(.97)}
+.in>*{animation:slide .5s var(--e) both}
+@keyframes slide{from{opacity:0;transform:translate3d(var(--dx,0),14px,0)}}
+.bar i{animation:none;transform-origin:left}.in .bar i{animation:fill .9s .15s var(--e) both}@keyframes fill{from{transform:scaleX(0)}}
+dialog[open]{animation:sheet .45s var(--e);overscroll-behavior:contain;padding-top:8px}
+dialog::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#D5D7E8;margin:0 auto 10px}
+dialog.out{animation:out .2s ease-in forwards}@keyframes out{to{transform:translateY(100%)}}
+dialog .act:last-child{position:sticky;bottom:-16px;background:#fff;padding:10px 0 14px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+label:has([type=file]){display:flex;gap:12px;align-items:center;cursor:pointer;background:#E8E7FD;color:#4338CA;font-weight:700;border-radius:18px;padding:14px;margin:12px 0}
+label:has([type=file]):focus-within{outline:2px solid #5B4CF0}
+.toast button{margin-left:12px;min-height:36px;padding:4px 12px;color:#171A35;background:#fff}
