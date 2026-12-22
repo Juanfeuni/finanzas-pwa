@@ -12,3 +12,9 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 label:has([type=file]){display:flex;gap:12px;align-items:center;cursor:pointer;background:#E8E7FD;color:#4338CA;font-weight:700;border-radius:18px;padding:14px;margin:12px 0}
 label:has([type=file]):focus-within{outline:2px solid #5B4CF0}
 .toast button{margin-left:12px;min-height:36px;padding:4px 12px;color:#171A35;background:#fff}
+dialog{overflow-x:hidden;touch-action:pan-y}
+.pick{position:relative}
+.chips{flex-wrap:wrap;overflow:visible}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid .pick>span{padding:9px 4px;text-align:center;overflow-wrap:anywhere;height:100%}
+.donut circle{animation:none;transition:stroke-dasharray .8s var(--e),stroke-dashoffset .8s var(--e)}
+.donut.live circle{transition-duration:.15s}

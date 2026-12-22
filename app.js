@@ -2,7 +2,7 @@ const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fmt=(n,c='COP')=>(c=='USD'?'US$':'$')+Math.round(n*(c=='USD'?100:1)).valueOf()/(c=='USD'?100:1);
-const money=(n,c='COP')=>(n<0?'-':'')+(c=='USD'?'US$':'$')+Math.abs(n).toLocaleString('es-CO',{maximumFractionDigits:c=='USD'?2:0});
+const money=(n,c='COP')=>(n<0?'-':'')+(c=='USD'?'US$':'$')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:c=='USD'?2:0});
 function num(s){s=String(s).replace(/[^\d.,]/g,'');const m=s.match(/[.,](\d{1,2})$/);return +((m?s.slice(0,m.index):s).replace(/[.,]/g,'')+(m?'.'+m[1]:''))||0}
 const A=(id,n,type='banco',cur='COP')=>({id,n,type,cur,ini:0,cut:'',pay:''});
 let S={v:1,acc:[A('banc','Bancolombia'),A('nu','Nu'),A('rap','Rappi'),A('tc','Rappi Tarjeta','credito'),A('glo','Global'),A('uala','Ualá'),A('usd','Dólares','banco','USD'),A('inv','Inversiones','inversion'),A('efe','Efectivo','efectivo')],
