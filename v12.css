@@ -1,6 +1,0 @@
-.step{display:flex;align-items:center;gap:10px;margin-top:6px}.step button{width:52px;height:48px;font-size:22px;padding:0}.step input{width:84px;margin:0;text-align:center;font-weight:700;font-size:18px}
-.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #E6E7E0;border-radius:16px;padding:16px;font-weight:700;color:#0E0F0C}
-.switch input{appearance:none;width:54px;height:32px;min-height:32px;margin:0;padding:0;border:0;border-radius:99px;background:#C9CBC2;position:relative;flex:none;transition:background .25s}
-.switch input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s var(--e)}
-.switch input:checked{background:#0B2A4A}.switch input:checked::after{transform:translateX(22px)}
-.owebox{animation:slide .35s var(--e)}
