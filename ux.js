@@ -13,7 +13,7 @@ form=m=>{openForm(m);const to=D.querySelectorAll('[name=to]');if(!m?.to&&to[1])t
 };
 const editFull=editAcc;
 editAcc=id=>{if(!id)return editFull();const a=acc(id),L=S.mov.filter(m=>m.acc==id||m.to==id).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,8);
-sheet(`<h2>${esc(a.n)}</h2><div class="hero"><span>${a.type=='credito'?'Saldo pendiente':'Saldo'}</span><b>${money(a.type=='credito'?Math.max(-bal(a),0):bal(a),a.cur)}</b></div><div class="act"><button id="ed">Editar cuenta</button><button class="cta" id="nw">Registrar aquí</button></div><h2>Últimos movimientos</h2>${L.map(m=>`<div class="line"><div class="g"><b>${esc(m.note||m.cat||m.p||'Transferencia')}</b><small>${m.d}</small></div><b>${m.t=='gasto'||(m.t=='transf'&&m.acc==id)?'-':'+'}${money(m.to==id?m.amt2||m.amt:m.amt,a.cur)}</b></div>`).join('')||'<p>Sin movimientos todavía.</p>'}`);
+sheet(`<h2>${esc(a.n)}</h2><div class="hero"><span>${a.type=='credito'?'Saldo pendiente':'Saldo'}</span><b>${money(a.type=='credito'?Math.max(-bal(a),0):bal(a),a.cur)}</b></div><div class="act"><button id="ed">Editar cuenta</button><button class="cta" id="nw">Registrar aquí</button></div><h2>Últimos movimientos</h2>${L.map(m=>`<div class="line"><div class="g"><b>${esc(m.note||m.cat||m.p||'Transferencia')}</b><small>${m.d}</small></div><b>${m.t=='gasto'||m.t=='ajuste'&&m.amt>0||(m.t=='transf'&&m.acc==id)?'-':'+'}${money(m.t=='ajuste'?Math.abs(m.amt):m.to==id?m.amt2||m.amt:m.amt,a.cur)}</b></div>`).join('')||'<p>Sin movimientos todavía.</p>'}`);
 $('#ed').onclick=()=>editFull(id);$('#nw').onclick=()=>form({acc:id})};
 const listMov=V.movimientos;
 V.movimientos=()=>`<input type="search" placeholder="Buscar por descripción, cuenta o monto" aria-label="Buscar" oninput="find_(this.value)">`+listMov();
