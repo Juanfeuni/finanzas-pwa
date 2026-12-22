@@ -9,8 +9,8 @@ dialog::before{content:"";display:block;width:40px;height:4px;border-radius:4px;
 dialog.out{animation:out .2s ease-in forwards}@keyframes out{to{transform:translateY(100%)}}
 dialog .act:last-child{position:sticky;bottom:-16px;background:#fff;padding:10px 0 14px}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-label:has([type=file]){display:flex;gap:12px;align-items:center;cursor:pointer;background:#EFF1EA;color:#163300;font-weight:700;border-radius:18px;padding:14px;margin:12px 0}
-label:has([type=file]):focus-within{outline:2px solid #163300}
+label:has([type=file]){display:flex;gap:12px;align-items:center;cursor:pointer;background:#EFF1EA;color:#0B2A4A;font-weight:700;border-radius:18px;padding:14px;margin:12px 0}
+label:has([type=file]):focus-within{outline:2px solid #0B2A4A}
 .toast button{margin-left:12px;min-height:36px;padding:4px 12px;color:#0E0F0C;background:#fff}
 dialog{overflow-x:hidden;touch-action:pan-y}
 .pick{position:relative}

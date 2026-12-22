@@ -2,16 +2,16 @@
 body{background:#fff;color:#0E0F0C;font-family:'Schibsted Grotesk',system-ui,sans-serif}
 h1{font-size:19px;font-weight:800;letter-spacing:-.02em}h2{font-size:19px;letter-spacing:-.01em;margin-top:38px}
 h1::before{width:30px;height:30px;border-radius:8px}
-header button{background:none;color:#163300;text-decoration:underline;text-underline-offset:4px;padding:8px}
+header button{background:none;color:#0B2A4A;text-decoration:underline;text-underline-offset:4px;padding:8px}
 .hero{background:none;color:#0E0F0C;padding:12px 0;border-radius:0}.hero span{color:#5D5F57}.hero b{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .line{background:none;border-radius:0;border-bottom:1px solid #E6E7E0;padding:15px 0;margin:0}
 .box{border:1px solid #E6E7E0;border-radius:14px}
-.ic{border-radius:50%;background:#F1F2EC;color:var(--c,#163300);border:0;padding:0;font-weight:800}
-.cta{border-radius:99px}.cta:not(#fab){background:#9FE870;border-color:#9FE870;color:#163300}
-#fab{background:#163300;color:#9FE870;border-radius:50%}
-nav{border-radius:0;border-top:1px solid #E6E7E0}nav button{color:#6B6D64}nav button.on{color:#163300}nav button.on svg{background:#9FE870;border-radius:99px;width:56px}
-.filters .on{background:#163300;color:#fff}
-.quick{display:flex;gap:28px;margin:14px 0 4px}.quick button{border:0;background:none;padding:0;font-weight:500;font-size:13px}.quick svg{width:56px;height:56px;padding:16px;border-radius:50%;background:#9FE870;color:#163300;margin-bottom:8px}
+.ic{border-radius:50%;background:#F1F2EC;color:var(--c,#0B2A4A);border:0;padding:0;font-weight:800}
+.cta{border-radius:99px}.cta:not(#fab){background:#9FE870;border-color:#9FE870;color:#0B2A4A}
+#fab{background:#0B2A4A;color:#9FE870;border-radius:50%}
+nav{border-radius:0;border-top:1px solid #E6E7E0}nav button{color:#6B6D64}nav button.on{color:#0B2A4A}nav button.on svg{background:#9FE870;border-radius:99px;width:56px}
+.filters .on{background:#0B2A4A;color:#fff}
+.quick{display:flex;gap:28px;margin:14px 0 4px}.quick button{border:0;background:none;padding:0;font-weight:500;font-size:13px}.quick svg{width:56px;height:56px;padding:16px;border-radius:50%;background:#9FE870;color:#0B2A4A;margin-bottom:8px}
 .split{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #E6E7E0;margin-top:26px}.split div{padding:16px 0}.split div+div{padding-left:18px;border-left:1px solid #E6E7E0}.split b{display:block;font-size:21px}
 .stack{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;background:#F1F2EC;margin-bottom:4px}.stack i{background:var(--c)}
 .in .stack{animation:fill .9s var(--e);transform-origin:left}
