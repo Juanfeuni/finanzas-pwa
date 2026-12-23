@@ -295,7 +295,7 @@ function budgetLive(){const svg=$('.donut'),sum=S.cat.reduce((s,c)=>s+c[1],0),h=
 const paintAll=draw;let seen;
 draw=()=>{const enter=view=='presupuesto'&&seen!=view;seen=view;paintAll();if(view!='presupuesto')return;
 if(enter){ring(true);$('.donut').getBoundingClientRect();requestAnimationFrame(()=>ring())}else ring();
-$('#m').querySelectorAll('input[type=range]').forEach(r=>{r.onchange=()=>{save();$('.donut').classList.remove('live');const t=[...$('#m').querySelectorAll('h2')].at(-1);while(t.nextSibling)t.nextSibling.remove();t.insertAdjacentHTML('afterend',spendList())};
+$('#m').querySelectorAll('input[type=range]').forEach(r=>{r.onchange=()=>{save();$('.donut').classList.remove('live');const t=[...$('#m').querySelectorAll('h2')].find(h=>h.textContent=='Cómo vas');while(t.nextElementSibling?.matches('.line'))t.nextElementSibling.remove();t.insertAdjacentHTML('afterend',spendList())};
 r.addEventListener('input',()=>{$('.donut').classList.add('live');ring();budgetLive()})})};
 D.addEventListener('submit',e=>{const f=new FormData(e.target);if(f.get('t')=='transf'&&acc(f.get('acc')).cur!=acc(f.get('to')).cur&&!num(f.get('amt2')||'')){e.preventDefault();e.stopPropagation();toast('Las cuentas usan monedas distintas: escribe el monto que llega.')}},true);
 
@@ -460,7 +460,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v19';
+const VER='v20';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -523,5 +523,24 @@ return `<div class="mnav"><button aria-label="Mes anterior" onclick="setSm('${sh
 <h2>Por categoría</h2>${names.map(n=>`<div class="line"><div class="g"><b>${esc(n)}</b><small>${cmp(c.cat[n]||0,p.n?p.cat[n]||0.0001:0).replace('Sin datos del mes anterior','Sin datos para comparar')}</small></div><b>${money(c.cat[n]||0)}</b></div>`).join('')||'<p>No hay gastos en este mes.</p>'}
 <button class="wide" style="margin-top:20px" onclick="go('inicio')">Volver a Inicio</button>`};
 const paint19=draw;draw=()=>{paint19();if(view=='resumen')$('#h').textContent='Resumen';if(view=='inicio'){const s=$('#m .split');s.onclick=()=>go('resumen');s.insertAdjacentHTML('afterend','<button class="wide" style="margin-top:14px" onclick="go(\'resumen\')">Ver resumen mensual</button>')}};
+
+</script><script>
+let ymode=false,yr=+today().slice(0,4);
+const goals=()=>S.goals??=[],savedG=g=>g.log.reduce((s,x)=>s+x.v,0);
+function goalForm(id){const g=goals().find(x=>x.id==id);sheet(`<form id="f"><h2>${g?'Editar meta':'Nueva meta'}</h2><label>Nombre<input name="n" placeholder="Viaje, computador…" value="${esc(g?.n)}"></label><label>Cuánto quieres reunir<input name="amt" inputmode="decimal" value="${g?.target??''}"></label><label>Para qué mes<input type="month" name="m" value="${g?.date||''}"></label>${g?'<button type="button" class="del wide" id="dg">Eliminar meta</button>':''}${foot()}`);
+if(g)$('#dg').onclick=()=>{const old=[...goals()];S.goals=old.filter(x=>x!=g);save();D.close();draw();toast('Meta eliminada','Deshacer',()=>{S.goals=old;save();draw()})};
+submit(f=>{const t=num(f.amt);if(!f.n.trim()||!t||!f.m)return 'Completa nombre, valor y mes.';const x={n:f.n.trim(),target:t,date:f.m};g?Object.assign(g,x):goals().push({id:uid(),log:[],...x})})}
+function addG(id,sign){const g=goals().find(x=>x.id==id);sheet(`<form id="f"><h2>${sign>0?'Aportar a':'Retirar de'} ${esc(g.n)}</h2><label>Monto<input class="amt" name="amt" inputmode="decimal"></label>${foot()}`);
+submit(f=>{const v=num(f.amt);if(!v)return 'Escribe el monto.';if(sign<0&&v>savedG(g))return 'No puedes retirar más de lo reunido.';g.log.push({d:today(),v:v*sign})})}
+function goalsHtml(){const [y,m]=today().split('-').map(Number);return '<h2>Metas de ahorro</h2>'+goals().map(g=>{const have=savedG(g),left=Math.max(0,g.target-have),[gy,gm]=g.date.split('-').map(Number),n=(gy-y)*12+gm-m+1,p=Math.min(100,have/g.target*100);
+return `<div class="line"><div class="g"><b onclick="goalForm('${g.id}')">${esc(g.n)} ✎</b><small>${money(have)} de ${money(g.target)} · ${mName(g.date)}</small><div class="bar"><i style="width:${p}%;--c:#0072B2"></i></div><small>${!left?'¡Meta cumplida!':n<1?'Se pasó la fecha, faltan '+money(left):'Aparta '+money(Math.ceil(left/n))+' al mes'} · ${Math.floor(p)}%</small><div class="act"><button onclick="addG('${g.id}',-1)">Retirar</button><button class="cta" onclick="addG('${g.id}',1)">Aportar</button></div></div></div>`}).join('')+'<button class="cta wide" style="margin-top:16px" onclick="goalForm()">Nueva meta</button>'}
+function setY(n){yr=n;draw()}
+function yearHtml(){const c=sum19(String(yr)),M=[...Array(12)].map((_,i)=>{const k=yr+'-'+String(i+1).padStart(2,'0');return{k,...sum19(k)}}),top=Math.max(1,...M.flatMap(x=>[x.inc,x.out])),worst=M.reduce((a,b)=>b.out>a.out?b:a),names=Object.keys(c.cat).sort((a,b)=>c.cat[b]-c.cat[a]),saved=c.inc-c.out;
+return `<div class="mnav"><button aria-label="Año anterior" onclick="setY(${yr-1})">‹</button><b>${yr}</b><button aria-label="Año siguiente" onclick="setY(${yr+1})">›</button></div><div class="hero"><span>${saved<0?'Gastaste de más':'Te quedó en el año'}</span><b class="${saved<0?'r':''}">${money(Math.abs(saved))}</b><span>${c.inc?`Ahorraste el ${Math.round(saved/c.inc*100)}% de lo que entró`:'Sin ingresos registrados'}</span></div>
+<div class="line"><div class="g"><b>Ingresos</b></div><b>${money(c.inc)}</b></div><div class="line"><div class="g"><b>Gastos</b></div><b>${money(c.out)}</b></div>${worst.out?`<div class="line"><div class="g"><b>Mes en que más gastaste</b><small>${mName(worst.k)}</small></div><b>${money(worst.out)}</b></div>`:''}
+<h2>Mes a mes</h2><div class="chart">${M.map(x=>`<button aria-label="${mName(x.k)}" onclick="ymode=false;setSm('${x.k}')"><span><i style="height:${x.inc/top*100}%"></i><i style="height:${x.out/top*100}%"></i></span>${mName(x.k,{month:'short'})}</button>`).join('')}</div><small>Azul: ingresos · Naranja: gastos</small>
+<h2>En qué se fue</h2>${names.map(n=>`<div class="line"><div class="g"><b>${esc(n)}</b><small>${Math.round(c.cat[n]/c.out*100)||0}% de tus gastos</small></div><b>${money(c.cat[n])}</b></div>`).join('')||'<p>No hay gastos este año.</p>'}<button class="wide" style="margin-top:20px" onclick="go('inicio')">Volver a Inicio</button>`}
+const res20=V.resumen;V.resumen=()=>`<div class="filters"><button class="${ymode?'':'on'}" onclick="ymode=false;draw()">Mes</button><button class="${ymode?'on':''}" onclick="ymode=true;draw()">Año</button></div>`+(ymode?yearHtml():res20());
+const paint20=draw;draw=()=>{paint20();if(view=='presupuesto')$('#m').insertAdjacentHTML('beforeend',goalsHtml())};
 
 </script></body></html>
