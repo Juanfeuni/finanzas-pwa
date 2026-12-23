@@ -501,7 +501,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v24';
+const VER='v25';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -537,7 +537,7 @@ let bg=false;try{await r.periodicSync.register('avisos',{minInterval:12*36e5});b
 if(window.Notification?.permission=='granted')navigator.serviceWorker?.ready.then(r=>r.periodicSync?.register('avisos',{minInterval:12*36e5})).catch(()=>{});
 
 </script><script>
-function alloc(p){const I=S.mov.filter(m=>m.owe?.p==p).sort((a,b)=>a.d.localeCompare(b.d)).map(m=>({id:m.id,n:m.note||m.cat,d:m.d,v:cop(m,m.owe.amt),paid:0,on:''}));
+function alloc(p){const I=S.mov.filter(m=>m.owe?.p==p&&!m.owe.later).sort((a,b)=>a.d.localeCompare(b.d)).map(m=>({id:m.id,n:m.note||m.cat,d:m.d,v:cop(m,m.owe.amt),paid:0,on:''}));
 S.mov.filter(m=>m.t=='abono'&&m.p==p).sort((a,b)=>a.d.localeCompare(b.d)).forEach(a=>{let left=cop(a);[...I.filter(i=>i.id==a.ref),...I].forEach(i=>{const u=Math.min(left,i.v-i.paid);if(u>0){i.paid+=u;left-=u;if(i.v-i.paid<.5)i.on=a.d}})});return I}
 debts=()=>[...new Set(S.mov.map(m=>m.owe?.p).filter(Boolean))].map(p=>{const items=alloc(p).filter(i=>i.v-i.paid>=.5).map(i=>({id:i.id,n:i.n,d:i.d,v:i.v-i.paid}));return{p,items,total:items.reduce((s,i)=>s+i.v,0)}}).filter(x=>x.total);
 function payForm(p,item){const total=item?item.v:debts().find(d=>d.p==p)?.total||0;
@@ -614,5 +614,18 @@ if(view=='deudas'&&who){m.querySelector('[onclick^="window.form({t:\'abono\'"]')
 </script><script>
 const paint24=draw;draw=()=>{const h=document.documentElement;h.dataset.accent=S.accent||'azul';paint24();$('meta[name=theme-color]').content=S.theme=='light'?'#ffffff':'#0F1013';
 if(view=='ajustes')$('#m .switch').insertAdjacentHTML('afterend',`<label>Color del modo oscuro</label><div class="filters">${[['azul','Azul'],['turquesa','Turquesa'],['grafito','Grafito']].map(([k,n])=>`<button class="${h.dataset.accent==k?'on':''}" onclick="S.accent='${k}';save();draw()">${n}</button>`).join('')}</div>`)};
+
+</script><script>
+const later=p=>S.mov.filter(m=>m.owe?.later&&(!p||m.owe.p==p)).sort((a,b)=>a.d.localeCompare(b.d));
+const laterSum=L=>L.reduce((s,m)=>s+cop(m,m.owe.amt),0);
+const laterSw=on=>`<label class="switch" style="margin-top:14px">Se lo cobro después<input type="checkbox" name="later" ${on?'checked':''}></label>`;
+function keepLater(){const f=D.querySelector('#f');if(!f?.elements.later)return;const s=f.onsubmit;f.onsubmit=e=>{const old=S.mov,on=f.elements.later.checked;s(e);const x=S.mov.at(-1);if(S.mov!==old||x?.d){if(!D.open||D.classList.contains('out')){if(x?.owe){x.owe.later=on;save();draw()}}}}}
+const form25=form;form=m=>{form25(m);const box=D.querySelector('#f .owebox');if(box){box.insertAdjacentHTML('beforeend',laterSw(m?.owe?.later));keepLater()}};
+const debt25=debtForm;debtForm=()=>{debt25();D.querySelector('#f .act').insertAdjacentHTML('beforebegin',laterSw(false));keepLater()};
+async function copyLater(p){const L=later(p),t=text({p,total:laterSum(L),items:L.map(m=>({n:m.note||m.cat,d:m.d,v:cop(m,m.owe.amt)}))});try{await navigator.clipboard.writeText(t);toast('Copiado:\n'+t)}catch{prompt('Copia el texto',t)}}
+function chargeNow(p){const L=later(p);L.forEach(m=>m.owe.later=false);save();draw();toast('Ya cuentan como deuda','Deshacer',()=>{L.forEach(m=>m.owe.later=true);save();draw()})}
+const paint25=draw;draw=()=>{paint25();if(view!='deudas')return;const m=$('#m');
+if(who){const L=later(who);if(!L.length)return;m.insertAdjacentHTML('beforeend',`<h2>Para cobrar después · ${money(laterSum(L))}</h2>${L.map(x=>`<div class="line" onclick="window.form(S.mov.find(y=>y.id=='${x.id}'))"><div class="g"><b>${esc(x.note||x.cat)}</b><small>${short(x.d)}</small></div><b>${money(cop(x,x.owe.amt))}</b></div>`).join('')}<div class="act"><button id="cl">Copiar la cuenta</button><button class="cta" id="cn">Cobrar ahora</button></div>`);$('#cl').onclick=()=>copyLater(who);$('#cn').onclick=()=>chargeNow(who)}
+else{const P=people(),names=[...new Set(later().map(x=>x.owe.p))];if(names.length)m.insertAdjacentHTML('beforeend','<h2>Para cobrar después</h2>'+names.map(p=>`<div class="line" onclick="pickWho(${P.indexOf(p)})"><div class="g"><b>${esc(p)}</b><small>${later(p).length} compra(s)</small></div><b>${money(laterSum(later(p)))}</b></div>`).join(''))}};
 
 </script></body></html>
