@@ -137,6 +137,12 @@ dialog .act{gap:14px;margin:18px 0}dialog .wide{margin:14px 0;min-height:54px}
 .tl b{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px}.tl b::after{content:"";display:block;width:3px;height:26px;margin:0 auto;background:#0E0F0C}
 .ends{display:flex;justify-content:space-between;gap:8px;font-size:13px}.ends span:last-child{text-align:right}
 
+</style><style>
+.mnav{display:flex;justify-content:space-between;align-items:center;gap:10px}.mnav b::first-letter{text-transform:uppercase}.mnav button{width:52px;font-size:22px}
+.chart{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.chart button{border:0;background:none;padding:6px 0;font-size:12px}.chart button.on{background:#F1F2EC;font-weight:800}
+.chart span{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:120px;margin-bottom:6px}.chart i{width:12px;border-radius:5px 5px 0 0;background:#0B2A4A;transform-origin:bottom}.chart i+i{background:#E69F00}
+.in .chart i{animation:rise .8s var(--e) both}@keyframes rise{from{transform:scaleY(0)}}
+
 </style></head><body>
 <header><h1 id="h">Libreta</h1><div><button onclick="go('renta')">Renta</button> <button onclick="go('ajustes')">Ajustes</button></div></header>
 <main id="m"></main><button id="fab" class="cta" aria-label="Registrar" onclick="window.form()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -454,7 +460,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v18';
+const VER='v19';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -501,5 +507,21 @@ const paint18=draw;draw=()=>{paint18();if(view!='deudas'||!who)return;const m=$(
 m.querySelectorAll('div.line').forEach((l,k)=>{const it=pend[k];if(!it)return;const b=document.createElement('button');b.textContent='Ya me pagó esta';b.style.marginTop='8px';b.onclick=e=>{e.stopPropagation();payForm(who,it)};l.querySelector('.g').append(document.createElement('br'),b)});
 if(pend.length){const b=document.createElement('button');b.className='cta wide';b.textContent='Pagó todo';b.onclick=()=>payForm(who);m.querySelector('.filters').after(b);m.querySelector('[onclick^="copy("]').className='wide'}
 const done=alloc(who).filter(i=>i.v-i.paid<.5);if(done.length)m.insertAdjacentHTML('beforeend',`<details><summary><b>Pagadas (${done.length})</b></summary>${done.reverse().map(i=>`<div class="line" onclick="window.form(S.mov.find(x=>x.id=='${i.id}'))"><div class="g"><b>${esc(i.n)}</b><small>Compra ${short(i.d)} · pagada ${short(i.on)}</small></div><b>${money(i.v)} ✓</b></div>`).join('')}</details>`)};
+
+</script><script>
+let sm=today().slice(0,7);
+const shift=(k,n)=>{const d=new Date(k+'-15T12:00');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)};
+const mName=(k,o={month:'long',year:'numeric'})=>new Date(k+'-15T12:00').toLocaleDateString('es-CO',o).replace('.','');
+function sum19(k){const M=S.mov.filter(m=>m.d.startsWith(k)),cat={};let inc=0,out=0;M.forEach(m=>{if(m.t=='ingreso'&&m.tag=='ingreso')inc+=cop(m);if(m.t=='gasto'){const v=cop(m,m.amt-(m.owe?.amt||0));out+=v;cat[m.cat]=(cat[m.cat]||0)+v}});return{inc,out,cat,n:M.length}}
+function setSm(k){sm=k;draw();const m=$('#m');m.className='';void m.offsetWidth;m.className='in'}
+const cmp=(a,b)=>!b?'Sin datos del mes anterior':a==b?'Igual que el mes anterior':`${a>b?'▲':'▼'} ${money(Math.abs(a-b))} ${a>b?'más':'menos'} que el mes anterior`;
+V.resumen=()=>{const c=sum19(sm),p=sum19(shift(sm,-1)),six=[-5,-4,-3,-2,-1,0].map(n=>{const k=shift(sm,n);return{k,...sum19(k)}}),top=Math.max(1,...six.flatMap(x=>[x.inc,x.out])),saved=c.inc-c.out,names=[...new Set([...Object.keys(c.cat),...Object.keys(p.cat)])].sort((a,b)=>(c.cat[b]||0)-(c.cat[a]||0));
+return `<div class="mnav"><button aria-label="Mes anterior" onclick="setSm('${shift(sm,-1)}')">‹</button><b>${mName(sm)}</b><button aria-label="Mes siguiente" onclick="setSm('${shift(sm,1)}')">›</button></div>
+<div class="hero"><span>${saved<0?'Gastaste de más':'Te quedó'}</span><b class="${saved<0?'r':''}">${money(Math.abs(saved))}</b><span>${c.inc?`Ahorraste el ${Math.round(saved/c.inc*100)}% de lo que entró`:'Sin ingresos registrados este mes'}</span></div>
+<div class="line"><div class="g"><b>Ingresos</b><small>${cmp(c.inc,p.inc)}</small></div><b>${money(c.inc)}</b></div><div class="line"><div class="g"><b>Gastos</b><small>${cmp(c.out,p.out)}</small></div><b>${money(c.out)}</b></div>
+<h2>Últimos 6 meses</h2><div class="chart">${six.map(x=>`<button class="${x.k==sm?'on':''}" aria-label="${mName(x.k)}: ingresos ${money(x.inc)}, gastos ${money(x.out)}" onclick="setSm('${x.k}')"><span><i style="height:${x.inc/top*100}%"></i><i style="height:${x.out/top*100}%"></i></span>${mName(x.k,{month:'short'})}</button>`).join('')}</div><small>Azul: ingresos · Naranja: gastos</small>
+<h2>Por categoría</h2>${names.map(n=>`<div class="line"><div class="g"><b>${esc(n)}</b><small>${cmp(c.cat[n]||0,p.n?p.cat[n]||0.0001:0).replace('Sin datos del mes anterior','Sin datos para comparar')}</small></div><b>${money(c.cat[n]||0)}</b></div>`).join('')||'<p>No hay gastos en este mes.</p>'}
+<button class="wide" style="margin-top:20px" onclick="go('inicio')">Volver a Inicio</button>`};
+const paint19=draw;draw=()=>{paint19();if(view=='resumen')$('#h').textContent='Resumen';if(view=='inicio'){const s=$('#m .split');s.onclick=()=>go('resumen');s.insertAdjacentHTML('afterend','<button class="wide" style="margin-top:14px" onclick="go(\'resumen\')">Ver resumen mensual</button>')}};
 
 </script></body></html>
