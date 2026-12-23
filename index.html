@@ -501,7 +501,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v26';
+const VER='v27';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -639,5 +639,8 @@ box?.insertAdjacentHTML('afterbegin',`<label class="switch" style="margin-top:14
 const s=f.onsubmit;f.onsubmit=e=>{const old=S.mov,on=f.elements.repay?.checked;s(e);if(S.mov===old)return;const x=S.mov.at(-1);if(x.t=='gasto')x.repay=on;if(x.t=='transf'&&m?.rv){x.ref=m.ref;x.rv=m.rv}save();draw()}};
 const paint26=draw;draw=()=>{paint26();if(view!='inicio')return;const L=owing();if(!L.length)return;const total=L.reduce((s,m)=>s+cop(m,m.amt-repaid(m.id)),0),h=[...$('#m').querySelectorAll('h2')].find(h=>h.textContent=='Mis cuentas');
 h.insertAdjacentHTML('beforebegin',`<h2>Le debo a mis ahorros · ${money(total)}</h2>${L.map(m=>`<div class="line"><div class="g" onclick="window.form(S.mov.find(y=>y.id=='${m.id}'))"><b>${esc(m.note||m.cat)}</b><small>${esc(acc(m.acc).n)} · ${short(m.d)}</small></div><b>${money(m.amt-repaid(m.id),acc(m.acc).cur)}</b><button onclick="repay('${m.id}')">Reponer</button></div>`).join('')}`)};
+
+</script><script>
+const form27=form;form=m=>{form27(m);const box=D.querySelector('#f .owebox'),sw=D.querySelector('#f [name=repay]');if(box&&sw)box.parentElement.append(sw.closest('label'))};
 
 </script></body></html>
