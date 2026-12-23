@@ -460,7 +460,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v20';
+const VER='v21';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -522,7 +522,7 @@ return `<div class="mnav"><button aria-label="Mes anterior" onclick="setSm('${sh
 <h2>Últimos 6 meses</h2><div class="chart">${six.map(x=>`<button class="${x.k==sm?'on':''}" aria-label="${mName(x.k)}: ingresos ${money(x.inc)}, gastos ${money(x.out)}" onclick="setSm('${x.k}')"><span><i style="height:${x.inc/top*100}%"></i><i style="height:${x.out/top*100}%"></i></span>${mName(x.k,{month:'short'})}</button>`).join('')}</div><small>Azul: ingresos · Naranja: gastos</small>
 <h2>Por categoría</h2>${names.map(n=>`<div class="line"><div class="g"><b>${esc(n)}</b><small>${cmp(c.cat[n]||0,p.n?p.cat[n]||0.0001:0).replace('Sin datos del mes anterior','Sin datos para comparar')}</small></div><b>${money(c.cat[n]||0)}</b></div>`).join('')||'<p>No hay gastos en este mes.</p>'}
 <button class="wide" style="margin-top:20px" onclick="go('inicio')">Volver a Inicio</button>`};
-const paint19=draw;draw=()=>{paint19();if(view=='resumen')$('#h').textContent='Resumen';if(view=='inicio'){const s=$('#m .split');s.onclick=()=>go('resumen');s.insertAdjacentHTML('afterend','<button class="wide" style="margin-top:14px" onclick="go(\'resumen\')">Ver resumen mensual</button>')}};
+const paint19=draw;draw=()=>{paint19();if(view=='resumen')$('#h').textContent='Resumen';if(view=='inicio'){const s=$('#m .split');s.onclick=()=>go('resumen');s.insertAdjacentHTML('afterend','<button class="wide" style="margin-top:14px" onclick="go(\'resumen\')">Ver resúmenes</button>')}};
 
 </script><script>
 let ymode=false,yr=+today().slice(0,4);
