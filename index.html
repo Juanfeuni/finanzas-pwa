@@ -501,7 +501,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v25';
+const VER='v26';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -618,7 +618,7 @@ if(view=='ajustes')$('#m .switch').insertAdjacentHTML('afterend',`<label>Color d
 </script><script>
 const later=p=>S.mov.filter(m=>m.owe?.later&&(!p||m.owe.p==p)).sort((a,b)=>a.d.localeCompare(b.d));
 const laterSum=L=>L.reduce((s,m)=>s+cop(m,m.owe.amt),0);
-const laterSw=on=>`<label class="switch" style="margin-top:14px">Se lo cobro después<input type="checkbox" name="later" ${on?'checked':''}></label>`;
+const laterSw=on=>`<label class="switch" style="margin-top:14px">Para cobrar después<input type="checkbox" name="later" ${on?'checked':''}></label>`;
 function keepLater(){const f=D.querySelector('#f');if(!f?.elements.later)return;const s=f.onsubmit;f.onsubmit=e=>{const old=S.mov,on=f.elements.later.checked;s(e);const x=S.mov.at(-1);if(S.mov!==old||x?.d){if(!D.open||D.classList.contains('out')){if(x?.owe){x.owe.later=on;save();draw()}}}}}
 const form25=form;form=m=>{form25(m);const box=D.querySelector('#f .owebox');if(box){box.insertAdjacentHTML('beforeend',laterSw(m?.owe?.later));keepLater()}};
 const debt25=debtForm;debtForm=()=>{debt25();D.querySelector('#f .act').insertAdjacentHTML('beforebegin',laterSw(false));keepLater()};
@@ -627,5 +627,17 @@ function chargeNow(p){const L=later(p);L.forEach(m=>m.owe.later=false);save();dr
 const paint25=draw;draw=()=>{paint25();if(view!='deudas')return;const m=$('#m');
 if(who){const L=later(who);if(!L.length)return;m.insertAdjacentHTML('beforeend',`<h2>Para cobrar después · ${money(laterSum(L))}</h2>${L.map(x=>`<div class="line" onclick="window.form(S.mov.find(y=>y.id=='${x.id}'))"><div class="g"><b>${esc(x.note||x.cat)}</b><small>${short(x.d)}</small></div><b>${money(cop(x,x.owe.amt))}</b></div>`).join('')}<div class="act"><button id="cl">Copiar la cuenta</button><button class="cta" id="cn">Cobrar ahora</button></div>`);$('#cl').onclick=()=>copyLater(who);$('#cn').onclick=()=>chargeNow(who)}
 else{const P=people(),names=[...new Set(later().map(x=>x.owe.p))];if(names.length)m.insertAdjacentHTML('beforeend','<h2>Para cobrar después</h2>'+names.map(p=>`<div class="line" onclick="pickWho(${P.indexOf(p)})"><div class="g"><b>${esc(p)}</b><small>${later(p).length} compra(s)</small></div><b>${money(laterSum(later(p)))}</b></div>`).join(''))}};
+
+</script><script>
+const repaid=id=>S.mov.filter(m=>m.ref==id&&m.rv).reduce((s,m)=>s+m.rv,0);
+const owing=()=>S.mov.filter(m=>m.repay&&m.amt-repaid(m.id)>=.01);
+function repay(id){const x=S.mov.find(m=>m.id==id),a=acc(x.acc),left=x.amt-repaid(id);sheet(`<form id="f"><h2>Reponer a ${esc(a.n)}</h2><p>${esc(x.note||x.cat)} · falta <b>${money(left,a.cur)}</b></p><label>¿Cuánto repones?<input class="amt" name="amt" inputmode="decimal" value="${left}"></label>${accChips('from',x.acc,'¿De qué cuenta sale? Si ya está en la misma, déjala marcada')}${foot()}`);
+submit(f=>{const v=Math.min(num(f.amt),left);if(!v)return 'Escribe el monto.';const b=acc(f.from),same=f.from==x.acc,out=b.cur==a.cur?v:a.cur=='USD'?v*S.rate:v/S.rate;
+S.mov.push({id:uid(),d:today(),ref:id,rv:v,tag:same?'ajuste':'traslado_propio',note:'Repuesto a ahorros: '+(x.note||x.cat),rate:S.rate,...(same?{t:'ajuste',amt:0,acc:x.acc}:{t:'transf',acc:f.from,to:x.acc,amt:out,amt2:v})})})}
+const form26=form;form=m=>{form26(m);const f=D.querySelector('#f'),box=f?.querySelector('div[data-k=gasto]');if(!f||!f.querySelector('[name=t]'))return;
+box?.insertAdjacentHTML('afterbegin',`<label class="switch" style="margin-top:14px">Sale de mis ahorros y lo repongo<input type="checkbox" name="repay" ${m?.repay?'checked':''}></label>`);
+const s=f.onsubmit;f.onsubmit=e=>{const old=S.mov,on=f.elements.repay?.checked;s(e);if(S.mov===old)return;const x=S.mov.at(-1);if(x.t=='gasto')x.repay=on;if(x.t=='transf'&&m?.rv){x.ref=m.ref;x.rv=m.rv}save();draw()}};
+const paint26=draw;draw=()=>{paint26();if(view!='inicio')return;const L=owing();if(!L.length)return;const total=L.reduce((s,m)=>s+cop(m,m.amt-repaid(m.id)),0),h=[...$('#m').querySelectorAll('h2')].find(h=>h.textContent=='Mis cuentas');
+h.insertAdjacentHTML('beforebegin',`<h2>Le debo a mis ahorros · ${money(total)}</h2>${L.map(m=>`<div class="line"><div class="g" onclick="window.form(S.mov.find(y=>y.id=='${m.id}'))"><b>${esc(m.note||m.cat)}</b><small>${esc(acc(m.acc).n)} · ${short(m.d)}</small></div><b>${money(m.amt-repaid(m.id),acc(m.acc).cur)}</b><button onclick="repay('${m.id}')">Reponer</button></div>`).join('')}`)};
 
 </script></body></html>
