@@ -454,7 +454,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v16';
+const VER='v18';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -472,5 +472,34 @@ return `${due.v?`<div class="line"><div class="g"><b>Por pagar ${money(due.v)}</
 <p>Si compras hoy, tienes <b>${days(now,pay)} días</b> para pagar.</p>
 ${buys.length?'<h2>Tus últimas compras</h2>'+buys.map(m=>{const p=new Date(m.d+'T12:00'),d=payFor(a,cutFor(a,p)),used=Math.max(0,Math.min(100,days(p,now)/days(p,d)*100));return `<div class="line"><div class="g"><b>${esc(m.note||m.cat)} · ${money(m.amt)}</b><small>Compra ${short(m.d)} · ${m.cuotas>1?m.cuotas+' cuotas, la primera vence':'vence'} el ${day16(d)}${m.cuotas>1?'':days(now,d)<0?'':' · '+left(days(now,d))}</small><div class="bar"><i style="width:${used}%"></i></div></div></div>`}).join(''):''}`}
 const detail16=editAcc;editAcc=id=>{detail16(id);if(!id)return;const a=acc(id);if(a.type=='credito')D.querySelector('.hero').insertAdjacentHTML('afterend',cardPanel(a))};
+
+</script><script>
+function avisos(){const L=[],back=(d,n)=>iso(new Date(new Date(d+'T12:00')-n*864e5)),now=new Date(today()+'T12:00');
+S.acc.filter(a=>a.type=='credito'&&+a.cut&&+a.pay).forEach(a=>{const c=cardDue(a);let due=c.v?c.due:bal(a)<0?iso(payFor(a,cutFor(a,now))):'';if(due)L.push({id:a.id+due,from:back(due,3),title:'Pago de '+a.n,body:(c.v?money(c.v)+' · ':'')+'vence el '+short(due)})});
+S.recurring.forEach(r=>{const m=now.getMonth()+(r.last==today().slice(0,7)?1:0),d=iso(onDay(now.getFullYear(),m,r.day));L.push({id:r.id+d,from:d,title:r.name,body:'Confirma este movimiento: '+money(r.amt,acc(r.acc).cur)})});
+if(S.bk?.cid&&S.mov.length){const d=iso(new Date((S.bk.last||Date.now())+2*864e5));L.push({id:'bk'+d,from:d,title:'Copia de seguridad atrasada',body:'Abre Libreta para subirla a Drive'})}return L}
+const ping=()=>navigator.serviceWorker?.ready.then(r=>r.active.postMessage('avisos'));
+let lastA='';const paint17=draw;draw=()=>{paint17();
+if(db){const L=avisos(),j=JSON.stringify(L);if(j!=lastA){lastA=j;const t=db.transaction('s','readwrite');t.objectStore('s').put(L,'avisos');t.oncomplete=ping}}
+if(view=='deudas'&&who){const items=debts().find(d=>d.p==who)?.items||[];$('#m').querySelectorAll('div.line').forEach((l,k)=>{if(items[k]){l.onclick=()=>window.form(S.mov.find(x=>x.id==items[k].id));l.querySelector('small').append(' · toca para editar')}});
+const ab=S.mov.filter(m=>m.t=='abono'&&m.p==who);if(ab.length){$('#m').insertAdjacentHTML('beforeend','<h2>Abonos</h2>'+ab.map(m=>`<div class="line" onclick="window.form(S.mov.find(x=>x.id=='${m.id}'))"><div class="g"><b>${esc(m.note||'Abono')}</b><small>${short(m.d)} · toca para editar</small></div><b>${money(m.amt,acc(m.acc).cur)}</b></div>`).join(''))}}
+if(view=='ajustes'){const on=window.Notification?.permission=='granted';$('#m').insertAdjacentHTML('afterbegin',`<h2 style="margin-top:8px">Avisos</h2><button class="cta wide" onclick="activar()">${on?'Avisos activados · probar':'Activar avisos'}</button>`)}};
+async function activar(){if(!window.Notification||!navigator.serviceWorker)return toast('Este navegador no permite avisos.');if(await Notification.requestPermission()!='granted')return toast('Sin permiso. Actívalo en los ajustes del sitio en Chrome.');
+const r=await navigator.serviceWorker.ready;await r.showNotification('Libreta',{body:'Los avisos están activados',icon:'icon4-192.png'});
+let bg=false;try{await r.periodicSync.register('avisos',{minInterval:12*36e5});bg=true}catch{}draw();toast(bg?'Avisos en segundo plano activados':'Chrome no permitió el segundo plano. Instala la app desde el menú; verás avisos al abrirla.')}
+if(window.Notification?.permission=='granted')navigator.serviceWorker?.ready.then(r=>r.periodicSync?.register('avisos',{minInterval:12*36e5})).catch(()=>{});
+
+</script><script>
+function alloc(p){const I=S.mov.filter(m=>m.owe?.p==p).sort((a,b)=>a.d.localeCompare(b.d)).map(m=>({id:m.id,n:m.note||m.cat,d:m.d,v:cop(m,m.owe.amt),paid:0,on:''}));
+S.mov.filter(m=>m.t=='abono'&&m.p==p).sort((a,b)=>a.d.localeCompare(b.d)).forEach(a=>{let left=cop(a);[...I.filter(i=>i.id==a.ref),...I].forEach(i=>{const u=Math.min(left,i.v-i.paid);if(u>0){i.paid+=u;left-=u;if(i.v-i.paid<.5)i.on=a.d}})});return I}
+debts=()=>[...new Set(S.mov.map(m=>m.owe?.p).filter(Boolean))].map(p=>{const items=alloc(p).filter(i=>i.v-i.paid>=.5).map(i=>({id:i.id,n:i.n,d:i.d,v:i.v-i.paid}));return{p,items,total:items.reduce((s,i)=>s+i.v,0)}}).filter(x=>x.total);
+function payForm(p,item){const total=item?item.v:debts().find(d=>d.p==p)?.total||0;
+sheet(`<form id="f"><h2>${item?'Pagó esta compra':'Pagó todo'}</h2><p>${esc(p)}${item?' · '+esc(item.n):''} · <b>${money(total)}</b></p>${accChips('acc','','¿A qué cuenta te llegó?')}<label>Fecha<input type="date" name="d" value="${today()}"></label>${foot()}`);
+submit(f=>{S.mov.push({id:uid(),t:'abono',p,amt:total,acc:f.acc,d:f.d||today(),note:item?'Pago de '+item.n:'Pago total',tag:'reembolso',ref:item?.id,rate:S.rate});if(S.acc.find(a=>a.id==f.acc)?.cur=='USD')S.mov.at(-1).amt=total/S.rate})}
+const form18=form;form=m=>{form18(m);const f=D.querySelector('#f');if(!m?.ref||!f)return;const s=f.onsubmit;f.onsubmit=e=>{const old=S.mov;s(e);const x=S.mov.at(-1);if(S.mov!==old&&x.t=='abono'){x.ref=m.ref;save();draw()}}};
+const paint18=draw;draw=()=>{paint18();if(view!='deudas'||!who)return;const m=$('#m'),pend=debts().find(d=>d.p==who)?.items||[];
+m.querySelectorAll('div.line').forEach((l,k)=>{const it=pend[k];if(!it)return;const b=document.createElement('button');b.textContent='Ya me pagó esta';b.style.marginTop='8px';b.onclick=e=>{e.stopPropagation();payForm(who,it)};l.querySelector('.g').append(document.createElement('br'),b)});
+if(pend.length){const b=document.createElement('button');b.className='cta wide';b.textContent='Pagó todo';b.onclick=()=>payForm(who);m.querySelector('.filters').after(b);m.querySelector('[onclick^="copy("]').className='wide'}
+const done=alloc(who).filter(i=>i.v-i.paid<.5);if(done.length)m.insertAdjacentHTML('beforeend',`<details><summary><b>Pagadas (${done.length})</b></summary>${done.reverse().map(i=>`<div class="line" onclick="window.form(S.mov.find(x=>x.id=='${i.id}'))"><div class="g"><b>${esc(i.n)}</b><small>Compra ${short(i.d)} · pagada ${short(i.on)}</small></div><b>${money(i.v)} ✓</b></div>`).join('')}</details>`)};
 
 </script></body></html>
