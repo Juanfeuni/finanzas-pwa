@@ -153,15 +153,36 @@ dialog .act{gap:14px;margin:18px 0}dialog .wide{margin:14px 0;min-height:54px}
 [data-theme=dark] :is(.hero,.line,.row,label,summary,h1,h2,b){color:#F1F3F0}[data-theme=dark] :is(small,.hero span,nav button){color:#A7ADA4}
 [data-theme=dark] :is(.line,.row,.split,.split div+div,.box,nav){border-color:#2A3038}[data-theme=dark] .box{background:#171B21}
 [data-theme=dark] :is(header button,nav button,.quick button,.del,.line>button.del){background:none!important;border:0}
-[data-theme=dark] :is(header button,nav button.on,nav button.on b){color:#9FE870}[data-theme=dark] nav button.on svg{color:#0B2A4A}
-[data-theme=dark] :is(.ic,.bar,.stack,.chart button.on){background:#242B35}[data-theme=dark] .ic{color:var(--c,#9FE870)}
+[data-theme=dark] :is(header button,nav button.on,nav button.on b){color:#B7CD9B}[data-theme=dark] nav button.on svg{color:#0B2A4A}
+[data-theme=dark] :is(.ic,.bar,.stack,.chart button.on){background:#242B35}[data-theme=dark] .ic{color:var(--c,#B7CD9B)}
 [data-theme=dark] :is(.cta,.cta b){color:#0B2A4A}[data-theme=dark] :is(.r,.del){color:#FF8A80}[data-theme=dark] .a{color:#F5B942}
-[data-theme=dark] :is(.filters .on,.copy){background:#56B4E9!important;border-color:#56B4E9!important;color:#08131F!important}
-[data-theme=dark] :is(#fab,.switch input:checked){background:#9FE870!important;color:#0B2A4A}
-[data-theme=dark] .chart i:first-child,[data-theme=dark] .tl i:nth-of-type(1){background:#56B4E9}[data-theme=dark] .tl b::after{background:#F1F3F0}
+[data-theme=dark] :is(.filters .on,.copy){background:#8AAFCB!important;border-color:#8AAFCB!important;color:#08131F!important}
+[data-theme=dark] :is(#fab,.switch input:checked){background:#B7CD9B!important;color:#0B2A4A}
+[data-theme=dark] .chart i:first-child,[data-theme=dark] .tl i:nth-of-type(1){background:#8AAFCB}[data-theme=dark] .tl b::after{background:#F1F3F0}
 [data-theme=dark] .donut circle:first-child{stroke:#2A3038}[data-theme=dark] input[type=range]{background:none!important}
-[data-theme=dark] .pick input:checked+span{border-color:var(--c,#9FE870)!important}
+[data-theme=dark] .pick input:checked+span{border-color:var(--c,#B7CD9B)!important}
 header{gap:6px}header h1{font-size:17px;min-width:0}header>div{display:flex;flex:none;align-items:center}header button{margin-left:0;padding:8px 6px}
+[data-theme=dark] body :is(.cta b,#fab svg){color:#E6EEF6}
+[data-theme=dark] body :is(.copy,.filters .on){background:#222C38!important;border:1px solid #46607A!important;color:#D5E2EF!important}
+[data-theme=dark] body :is(header button,nav button.on){color:#B7C9A0}
+[data-theme=dark] body nav button.on svg{background:#2C3628;color:#C3D5AC}
+[data-theme=dark] body .switch input:checked{background:#4A6E94!important}
+[data-theme=dark] body .chart i:first-child,[data-theme=dark] body .tl i:nth-of-type(1){background:#5F87AD}
+[data-theme=dark] body .chart i+i,[data-theme=dark] body .tl i:nth-of-type(2){background:#B58A4C}
+[data-theme=dark] body .ic:not([style*=background]){filter:saturate(.75)}
+[data-theme=dark] body :is(.hero,.line,.row,label,summary,h1,h2,b){color:#DDE1DB}[data-theme=dark] body .cta b{color:#E6EEF6}
+[data-theme=dark] body header h1::before{filter:saturate(.55) brightness(.8)}
+[data-theme=dark] body .bar i:not(.a):not(.r){filter:saturate(.75) brightness(.9)}
+
+</style><style>
+.del.wide,.line>button.del,.line .g>button{border:1px solid #C9CBC2!important}.del.wide{border-radius:99px}
+[data-theme=dark] :is(.cta:not(#fab),.quick svg,nav button.on svg){background:#B7CD9B!important;border-color:#B7CD9B!important;color:#14202B!important}
+[data-theme=dark] #fab{background:#B7CD9B!important;color:#14202B!important}
+[data-theme=dark] :is(header button,nav button.on,nav button.on b){color:#B7CD9B}
+[data-theme=dark] :is(.copy,.filters .on){background:#213244!important;border:1px solid #4A6D8C!important;color:#D3E4F2!important}
+[data-theme=dark] :is(.del.wide,.line>button.del,.line .g>button:not(.cta),#m>button:not(.cta),#m>p>button,.filters button:not(.on),.act button:not(.cta),.step button){border:1px solid #46505D!important}
+[data-theme=dark] .del.wide{border-color:#7A4B4B!important}[data-theme=dark] :is(.r,.del){color:#E8A39C}
+[data-theme=dark] h1::before{filter:saturate(.55) brightness(.9)}
 
 </style></head><body>
 <header><h1 id="h">Libreta</h1><div><button onclick="go('renta')">Renta</button> <button onclick="go('ajustes')">Ajustes</button></div></header>
@@ -480,7 +501,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v22';
+const VER='v23';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
