@@ -143,6 +143,26 @@ dialog .act{gap:14px;margin:18px 0}dialog .wide{margin:14px 0;min-height:54px}
 .chart span{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:120px;margin-bottom:6px}.chart i{width:12px;border-radius:5px 5px 0 0;background:#0B2A4A;transform-origin:bottom}.chart i+i{background:#E69F00}
 .in .chart i{animation:rise .8s var(--e) both}@keyframes rise{from{transform:scaleY(0)}}
 
+</style><style>
+.pay{min-height:60px;font-size:18px;font-weight:800}
+.copy{display:flex;gap:10px;justify-content:center;align-items:center;min-height:56px;background:#0B2A4A!important;border-color:#0B2A4A!important;color:#fff!important;font-weight:700}.copy svg,header svg{margin:0}
+[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body,[data-theme=dark] nav,[data-theme=dark] dialog,[data-theme=dark] dialog .act:last-child{background:#101317;color:#F1F3F0}
+[data-theme=dark] dialog{background:#171B21}[data-theme=dark] dialog .act:last-child{background:#171B21}
+[data-theme=dark] :is(input,select,textarea,button:not(.cta,.copy,[id=fab]),.pick>span,.amt,.switch,label:has([type=file])){background:#1E242C!important;border-color:#313945;color:#F1F3F0}
+[data-theme=dark] :is(.hero,.line,.row,label,summary,h1,h2,b){color:#F1F3F0}[data-theme=dark] :is(small,.hero span,nav button){color:#A7ADA4}
+[data-theme=dark] :is(.line,.row,.split,.split div+div,.box,nav){border-color:#2A3038}[data-theme=dark] .box{background:#171B21}
+[data-theme=dark] :is(header button,nav button,.quick button,.del,.line>button.del){background:none!important;border:0}
+[data-theme=dark] :is(header button,nav button.on,nav button.on b){color:#9FE870}[data-theme=dark] nav button.on svg{color:#0B2A4A}
+[data-theme=dark] :is(.ic,.bar,.stack,.chart button.on){background:#242B35}[data-theme=dark] .ic{color:var(--c,#9FE870)}
+[data-theme=dark] :is(.cta,.cta b){color:#0B2A4A}[data-theme=dark] :is(.r,.del){color:#FF8A80}[data-theme=dark] .a{color:#F5B942}
+[data-theme=dark] :is(.filters .on,.copy){background:#56B4E9!important;border-color:#56B4E9!important;color:#08131F!important}
+[data-theme=dark] :is(#fab,.switch input:checked){background:#9FE870!important;color:#0B2A4A}
+[data-theme=dark] .chart i:first-child,[data-theme=dark] .tl i:nth-of-type(1){background:#56B4E9}[data-theme=dark] .tl b::after{background:#F1F3F0}
+[data-theme=dark] .donut circle:first-child{stroke:#2A3038}[data-theme=dark] input[type=range]{background:none!important}
+[data-theme=dark] .pick input:checked+span{border-color:var(--c,#9FE870)!important}
+header{gap:6px}header h1{font-size:17px;min-width:0}header>div{display:flex;flex:none;align-items:center}header button{margin-left:0;padding:8px 6px}
+
 </style></head><body>
 <header><h1 id="h">Libreta</h1><div><button onclick="go('renta')">Renta</button> <button onclick="go('ajustes')">Ajustes</button></div></header>
 <main id="m"></main><button id="fab" class="cta" aria-label="Registrar" onclick="window.form()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -344,7 +364,7 @@ V.ajustes=()=>{const b=bk();if(b.cid)gsi().catch(()=>{});return `<label>Tasa USD
 const paint7=draw;draw=()=>{paint7();if(view=='inicio'&&due()){if(bk().cid)gsi().catch(()=>{});$('#m').insertAdjacentHTML('afterbegin',`<div class="line"><div class="g"><b>Toca hacer copia de seguridad</b><small>Protege tus registros</small></div><button class="cta" onclick="${bk().cid?'toDrive()':'go(&quot;ajustes&quot;)'}">${bk().cid?'Hacer copia':'Conectar Drive'}</button></div>`)}};
 
 </script><script>
-COL.splice(0,8,'#0072B2','#E69F00','#CC79A7','#56B4E9','#D55E00','#0B2A4A','#F0C808','#8A8D93');
+COL.splice(0,8,'#0072B2','#E69F00','#CC79A7','#56B4E9','#D55E00','#8C6BB1','#F0C808','#8A8D93');
 I.movimientos='M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6';I.presupuesto='M5 20v-9M12 20V4M19 20v-6';
 const BRAND={banc:['#FDDA24','#0E0F0C'],nu:['#820AD1','#fff'],rap:['#FF441F','#fff'],tc:['#FF441F','#fff'],glo:['#0B3BD1','#fff'],uala:['#FF3B6B','#fff'],usd:['#56B4E9','#fff'],inv:['#0E0F0C','#fff'],efe:['#9FE870','#0B2A4A']};
 V.inicio=()=>{const tot=S.acc.reduce((s,a)=>s+(a.type=='credito'?Math.min(bal(a),0):bal(a))*(a.cur=='USD'?S.rate:1),0),o=debts().reduce((s,x)=>s+x.total,0),
@@ -460,7 +480,7 @@ const p=D.querySelector('[data-k=abono] input[name=p]');if(p){const box=p.closes
 const form14=form;form=m=>{form14(m);if(D.querySelector('#f [name=t]'))pickers(m)};
 
 </script><script>
-const VER='v21';
+const VER='v22';
 const form15=form;form=m=>{form15(m);const cu=D.querySelector('#cu'),a=D.querySelector('#f [name=acc]');if(cu&&a)a.closest('.chips').after(cu)};
 const paint15=draw;draw=()=>{paint15();if(view=='ajustes'||view=='inicio')$('#m').insertAdjacentHTML('beforeend',`<small>Libreta ${VER}</small>`)};
 
@@ -542,5 +562,32 @@ return `<div class="mnav"><button aria-label="Año anterior" onclick="setY(${yr-
 <h2>En qué se fue</h2>${names.map(n=>`<div class="line"><div class="g"><b>${esc(n)}</b><small>${Math.round(c.cat[n]/c.out*100)||0}% de tus gastos</small></div><b>${money(c.cat[n])}</b></div>`).join('')||'<p>No hay gastos este año.</p>'}<button class="wide" style="margin-top:20px" onclick="go('inicio')">Volver a Inicio</button>`}
 const res20=V.resumen;V.resumen=()=>`<div class="filters"><button class="${ymode?'':'on'}" onclick="ymode=false;draw()">Mes</button><button class="${ymode?'on':''}" onclick="ymode=true;draw()">Año</button></div>`+(ymode?yearHtml():res20());
 const paint20=draw;draw=()=>{paint20();if(view=='presupuesto')$('#m').insertAdjacentHTML('beforeend',goalsHtml())};
+
+</script><script>
+document.documentElement.dataset.theme='dark';
+const nset=()=>S.notif??={card:1,sub:1,rec:1,bk:1,days:3},subs=()=>S.subs??=[];
+const until=d=>days(new Date(today()+'T12:00'),new Date(d+'T12:00'));
+const monthly=()=>subs().filter(s=>!s.trial).reduce((t,s)=>t+s.amt*(s.cur=='USD'?S.rate:1)/s.every,0);
+payForm=(p,item)=>{const total=item?item.v:debts().find(d=>d.p==p)?.total||0;
+sheet(`<form id="f"><h2>${item?'Abonar':'Pagó todo'}</h2><p>${esc(p)}${item?' · '+esc(item.n):''} · debe <b>${money(total)}</b></p>${item?`<label>¿Cuánto te pagó?<input class="amt" name="amt" inputmode="decimal" value="${total}"></label>`:''}${accChips('acc','','¿A qué cuenta te llegó?')}<label>Fecha<input type="date" name="d" value="${today()}"></label>${foot()}`);
+submit(f=>{const v=item?Math.min(num(f.amt),total):total;if(!v)return 'Escribe cuánto te pagó.';const usd=acc(f.acc).cur=='USD';S.mov.push({id:uid(),t:'abono',p,amt:usd?v/S.rate:v,acc:f.acc,d:f.d||today(),note:item?(v<total?'Abono a ':'Pago de ')+item.n:'Pago total',tag:'reembolso',ref:item?.id,rate:S.rate})})};
+const nextDate=s=>{const d=new Date(s.next+'T12:00');return iso(onDay(d.getFullYear(),d.getMonth()+s.every,s.day))};
+function subForm(id){const s=subs().find(x=>x.id==id);sheet(`<form id="f"><h2>${s?'Editar':'Nueva'} suscripción</h2><label>Nombre<input name="n" placeholder="Spotify, Prime…" value="${esc(s?.n)}"></label><label class="switch">Es prueba gratis<input type="checkbox" name="trial" ${s?.trial?'checked':''}></label><label>Cuánto cobran (o cobrarán)<input name="amt" inputmode="decimal" value="${s?.amt??''}"></label><label>Moneda<select name="cur">${opts([['COP','COP'],['USD','USD']],s?.cur)}</select></label><label>Cada cuánto<select name="every">${opts([[1,'Mes'],[3,'3 meses'],[6,'6 meses'],[12,'Año']],s?.every)}</select></label><label>Próximo cobro o fin de la prueba<input type="date" name="next" value="${s?.next||''}"></label><label>Con qué se paga<select name="acc">${opts(S.acc.map(a=>[a.id,a.n]),s?.acc||'tc')}</select></label>${foot()}`);
+submit(f=>{const amt=num(f.amt);if(!f.n.trim()||!f.next)return 'Completa el nombre y la fecha.';const x={n:f.n.trim(),trial:!!f.trial,amt,cur:f.cur,every:+f.every,next:f.next,day:+f.next.slice(8),acc:f.acc};s?Object.assign(s,x):subs().push({id:uid(),...x})})}
+function charged(id){const s=subs().find(x=>x.id==id);S.mov.push({id:uid(),t:'gasto',d:today(),amt:acc(s.acc).cur==s.cur?s.amt:s.cur=='USD'?s.amt*S.rate:s.amt/S.rate,acc:s.acc,note:s.n,cat:S.cat.at(-1)?.[0],tag:'otro',rate:S.rate});s.trial=false;s.next=nextDate(s);save();draw();toast('Cobro registrado')}
+function cancelSub(id){const old=[...subs()];S.subs=old.filter(s=>s.id!=id);save();draw();toast('Suscripción quitada','Deshacer',()=>{S.subs=old;save();draw()})}
+V.subs=()=>`<div class="hero"><span>Pagas al mes en suscripciones</span><b>${money(monthly())}</b><span>${money(monthly()*12)} al año</span></div><button class="cta wide pay" onclick="subForm()">Nueva suscripción</button>${[...subs()].sort((a,b)=>a.next.localeCompare(b.next)).map(s=>{const n=until(s.next);return `<div class="line"><span class="ic">${esc(s.n[0])}</span><div class="g"><b onclick="subForm('${s.id}')">${esc(s.n)} ✎</b><small class="${n<=nset().days?'a':''}">${s.trial?'Prueba gratis · cancela antes del':'Próximo cobro'} ${short(s.next)} · ${n<0?'fecha pasada':left(n)}</small><small>${money(s.amt,s.cur)} · ${s.every==1?'cada mes':s.every==12?'cada año':'cada '+s.every+' meses'}</small><div class="act"><button onclick="cancelSub('${s.id}')">Ya cancelé</button><button onclick="charged('${s.id}')">Ya me cobraron</button></div></div></div>`}).join('')||'<p>Anota aquí tus suscripciones y pruebas gratis.</p>'}`;
+const all22=avisos;avisos=()=>{const n=nset(),back=d=>iso(new Date(new Date(d+'T12:00')-n.days*864e5));
+return [...all22().filter(a=>a.id.startsWith('bk')?n.bk:S.recurring.some(r=>a.id.startsWith(r.id))?n.rec:n.card),...(n.sub?subs().map(s=>({id:s.id+s.next,from:back(s.next),title:s.trial?'Cancela la prueba de '+s.n:'Cobro de '+s.n,body:short(s.next)+' · '+money(s.amt,s.cur)})):[])]};
+const setN=(k,v)=>{nset()[k]=v;save();draw()};
+V.avisos=()=>{const n=nset(),L=avisos().sort((a,b)=>a.from.localeCompare(b.from)),sw=(k,t)=>`<label class="switch" style="margin-top:10px">${t}<input type="checkbox" ${n[k]?'checked':''} onchange="setN('${k}',this.checked?1:0)"></label>`;
+return `<button class="cta wide" onclick="activar()">${window.Notification?.permission=='granted'?'Avisos activados · probar':'Activar avisos'}</button>${sw('card','Pago de tarjeta')}${sw('sub','Suscripciones')}${sw('rec','Recurrentes')}${sw('bk','Copia de seguridad')}<label>Avisarme con anticipación<select onchange="setN('days',+this.value)">${opts([[1,'1 día antes'],[3,'3 días antes'],[5,'5 días antes'],[7,'7 días antes']],n.days)}</select></label><h2>Próximos avisos</h2>${L.map(a=>`<div class="line"><div class="g"><b>${esc(a.title)}</b><small>${esc(a.body)}</small></div><small>${a.from<=today()?'Ahora':short(a.from)}</small></div>`).join('')||'<p>No hay avisos pendientes.</p>'}`};
+const form22=form;form=m=>{form22(m);if(m?.t!='abono')D.querySelector('#f [name=t][value=abono]')?.closest('label').remove()};
+$('header div').insertAdjacentHTML('afterbegin',`<button aria-label="Avisos" onclick="go('avisos')"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></button>`);
+const paint22=draw;draw=()=>{S.theme??='dark';document.documentElement.dataset.theme=S.theme;$('meta[name=theme-color]').content=S.theme=='dark'?'#101317':'#ffffff';paint22();const m=$('#m');
+if(view=='avisos'||view=='subs')$('#h').textContent=view=='subs'?'Suscripciones':'Avisos';
+if(view=='ajustes'){m.querySelector('[onclick="activar()"]')?.previousElementSibling?.remove();m.querySelector('[onclick="activar()"]')?.remove();m.insertAdjacentHTML('afterbegin',`<label class="switch">Modo oscuro<input type="checkbox" ${S.theme=='dark'?'checked':''} onchange="S.theme=this.checked?'dark':'light';save();draw()"></label>`)}
+if(view=='inicio'){const nx=[...subs()].sort((a,b)=>a.next.localeCompare(b.next))[0];m.querySelector('.split').nextElementSibling.insertAdjacentHTML('afterend',`<div class="line" onclick="go('subs')"><div class="g"><b>Suscripciones</b><small>${nx?esc(nx.n)+' · '+short(nx.next):'Agrega la primera'}</small></div><b>${money(monthly())}/mes</b></div>`)}
+if(view=='deudas'&&who){m.querySelector('[onclick^="window.form({t:\'abono\'"]')?.remove();m.querySelectorAll('.g>button').forEach(b=>b.textContent='Abonar');const p=[...m.querySelectorAll('button')].find(b=>b.textContent=='Pagó todo'),c=m.querySelector('[onclick^="copy("]');if(p)p.className='cta wide pay';if(c){c.className='copy wide';c.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>Copiar lo que me debe';p?.after(c)}}};
 
 </script></body></html>
